@@ -6,6 +6,8 @@ research-team staffing brief. For monographs, follow the paper-writing
 routes in `../../SKILL.md`; this reference covers chapter organization,
 writing assignments and the editor's review of submitted sections.
 
+遇到“给老师看的简明大纲”“章节目次说明”“章节简介”等任务，需要为各层级写内容简介时，读取[大纲中的章节简介](02_chapter_section_introductions.md)。它处理大纲中的内容说明，不替代本文件的执笔任务安排或书稿章首、章尾规则。
+
 ## 大纲与专著：先读哪一节
 
 四步中的任何一步遇到不清楚的地方，先查用户已给的说明、已确认的书纲和相关材料。仍不能确定，就主动问用户：具体哪里不清楚，不同答案会怎样改变任务、论证、分工或验收。等用户答复再继续受影响的部分；已明确的事项不重复询问，可以独立完成的部分照常进行。

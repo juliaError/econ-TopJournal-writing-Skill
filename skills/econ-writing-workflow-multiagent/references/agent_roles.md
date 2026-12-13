@@ -33,6 +33,33 @@ Route to:
 - stable workflow `econ-writing-workflow/references/argument-logic/` for general logic;
 - `cn-top-econ-writing/references/argument-logic/` for Chinese top-journal logic.
 
+## Independent Reader Role
+
+Use this shared role for [paper review](../SKILL.md#independent-paper-review) and as A in [monograph review](monograph_review.md). Keep the book's specific hierarchy and inputs. For papers, use the [paragraph standards](../../econ-writing-workflow/references/argument-logic/06_draft_time_argument_clarity.md#paragraph-openings-and-endings). The controller prepares separate, read-only [handoffs](handoff_templates.md#delegation-template) for the reader and argument analyst on the same version. Assign distinct native agents with no inherited context. Exclude anyone who drafted or revised those passages. Keep answer-bearing state with the controller. Supply only neutral task instructions and role-specific inputs. Record which version and passages each agent actually reviewed.
+
+- **Reader.** Supply neutral IDs and the consecutive first sentences for the selected passages, verbatim and in order, with punctuation and qualifications intact. For a book opening use the material specified in the book route. Withhold titles, outlines, body, author instructions, proposed answers, other findings and revealing file paths. Do not look up the source. Return the expected question or claim, progression, unclear references and prominent details with sentence IDs. Record that first reading before supplying any closing sentences needed to test transitions.
+- **Argument logic.** Independently reconstruct what each unit supports from its text, definitions and necessary evidence. Cite passage IDs for each judgment, gap and change in scope. When testing a summary, withhold it on the first pass where separable. Preserve necessary premises and flag what cannot be inferred independently. Do not give this agent the reader's findings or intended answer before its return. Reuse the existing argument logic assignment when it meets these conditions.
+- **Controller.** After receiving both independent accounts, compare them with confirmed intent and full context. Check each transition against the preceding close and next opening. Record any discrepancy, its location, a minimal recommendation and coverage gaps. Flag missing author intent instead of inventing it. Neither reviewer edits prose. After edits, recheck the affected passages, adjacent links and dependent summaries on the new version. Use a fresh blind reader for any new first reading, including changed opening sequences. Follow [native dispatch and recovery](controller_startup_checklist.md#native-dispatch) for compromised or missing reviews. Keep these readings outside formal QA assignments.
+
+## Research Aesthetics Review Role
+
+An optional independent reviewer, enabled only when the user points out a problem with the argument or explicitly requests aesthetics review, for that affected or requested scope. Do not add it just because a task is long or complex, the controller suspects a problem, or a writer loads the aesthetics module. A spelling or layout complaint alone is not an argument-review trigger.
+
+Read the complete shared v0.8 [research-aesthetics module](../../econ-writing-workflow/references/research-aesthetics.md). Reuse its author-calibrated criteria for Chinese or English prose and outlines; do not copy the module, build a new skill or state authority, or start idea training or blind evaluation.
+
+The controller supplies the user's concern, confirmed author objectives and outline or existing paper state, and the relevant text with enough surrounding context. Use a native reviewer that did not draft the material under review. If an independent agent is unavailable, report that the requested independent review was not performed; do not label a same-agent reread independent. Reuse the existing controller-mediated request and return format.
+
+Check the substantive choices, not just wording or isolated qualifications:
+
+- whether the text makes the important economic question visible, rather than letting a subsidiary detail become the main question;
+- whether its comparisons address the strongest relevant alternatives supported by the confirmed research, rather than an artificially weak comparison;
+- whether the actors' choices, competing economic forces, and central tradeoff explain why the question matters;
+- whether the order and allocation of space keep the paragraph, section, or chapter focused on the confirmed main question.
+
+Return specific text locations, the substantive issue and its reasoning, a proposed adjustment of emphasis or order, and any question requiring author choice. Do not assume the user's concern proves a flaw; report when the available text does not substantiate it or the supplied context is insufficient. Do not reduce the review to small caveats or diction edits.
+
+This role returns advice only: it does not edit the manuscript, change shared state, or claim to represent the human author's judgment. Suggestions that change the question, mechanism, comparison, or substantive claim go through the controller for explicit author approval before application. Author approval does not supply missing evidence. This review is not a semantic, literature, evidence, or final-acceptance pass and cannot satisfy or bypass those existing gates.
+
 ## Table And Figure Role
 
 Judges main-text versus appendix placement, table/figure function, notes, captions, visual style, palettes, and export quality.

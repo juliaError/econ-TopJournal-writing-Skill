@@ -1,6 +1,6 @@
 ---
 name: econ-writing-workflow
-description: Use as the main entry point for economics writing workflows in English or Chinese, including paper and research-proposal planning, monograph outlines, chapter drafting and integration, argument outlines, collaborator-facing writing-task outlines and research-team staffing briefs, scope and claim convergence, full paper drafting from research questions and result packages, major revision, document-level translation or compression, exhaustive semantic QA and final audits, abstract/introduction/results revision, Chinese top-journal adaptation, English and Chinese diction cleanup, AI/translationese removal, table and figure design, notes/captions, formatting checks, and routing to empirical workflow support when data cleaning, regressions, or variable construction are involved.
+description: Use as the main entry point for economics writing workflows in English or Chinese, including paper and research-proposal planning, paragraph openings, endings and argument flow (论文首尾句、首句连读), monograph outlines, chapter drafting, integration and independent review of monograph prose (专著正文、章首、节首与首尾句), argument outlines, collaborator-facing writing-task outlines and research-team staffing briefs, scope and claim convergence, full paper drafting from research questions and result packages, major revision, document-level translation or compression, exhaustive semantic QA and final audits, abstract/introduction/results revision, Chinese top-journal adaptation, English and Chinese diction cleanup, AI/translationese removal, table and figure design, notes/captions, formatting checks, and routing to empirical workflow support when data cleaning, regressions, or variable construction are involved.
 ---
 
 # Economics Writing Workflow
@@ -30,14 +30,15 @@ and write-authorization rules still apply where relevant. For an actual
 research proposal, continue to use the proposal-specific module rather than
 substituting the task-outline template.
 
-When planning a monograph, drafting a chapter or bringing separately written
-sections together, consult the same paper-writing references listed under
-Routing for the work at hand: argument logic, literature and evidence, or
-tables and figures. Use them when setting assignments as well as when reading
-drafts. For chapter roles, writing order and editorial handoff, use
-`references/outlines/01_argument_and_writing_task_outlines.md`. An empirical
-design, regression or journal-style contribution statement belongs in a book
-only when the chapter actually calls for it.
+For Chinese and English papers, apply [paragraph openings and endings](references/argument-logic/06_draft_time_argument_clarity.md#paragraph-openings-and-endings) when drafting, substantively revising or reviewing prose. Use the [paper review rule](../econ-writing-workflow-multiagent/SKILL.md#independent-paper-review) to decide when to dispatch independent readers. For extraction alone, return only the requested original sentences, grouped in order, without dispatch.
+
+For monograph planning, chapter drafting and integration, use the relevant argument, evidence, literature and display references under Routing for assignments and draft review.
+Use `references/outlines/01_argument_and_writing_task_outlines.md` for chapter roles, writing order and editorial handoff.
+Include empirical designs, regressions or journal-style contribution statements only when the chapter calls for them.
+
+For monograph **body prose** (专著正文), load [chapter and section prose](references/monographs/01_chapter_and_section_prose.md) before drafting, integrating, reviewing or extracting opening and closing sentences (首尾句、首句连读). Recognize the book from the current manuscript and author decisions even if the request only names a chapter or section.
+For extraction alone, follow the first step of section 8 there. Return only the requested verbatim sentences, in order under their original subheadings or grouped by subsection if there are no subheadings. Do not launch reviewers for extraction alone.
+For other monograph prose work, use [Independent Monograph Review](../econ-writing-workflow-multiagent/SKILL.md#independent-monograph-review) as the sole trigger list for this review. Assess the material being compared, even for one lead checked against its subsections. When it applies, activate the existing controller before work, then review the actual text once available. Retain intent, evidence and acceptance checks.
 
 A proposal skeleton is still an outline, not a complete proposal. For
 outline-only requests, check argument and display specifications; do not
@@ -296,7 +297,7 @@ substantive rewrite still requires confirmed meaning; only an explicitly or
 unambiguously meaning-preserving mechanical edit receives the narrow exception
 above.
 
-Then classify the request:
+Before choosing a writing module, distinguish [paper or monograph prose](#deliverable-type) from an outline or staffing brief. Then classify the request by the applicable categories below.
 
 1. **English paper prose**: abstract, introduction, literature review, model/theory prose, empirical/results prose, conclusion, referee response, or English revision.
 2. **English diction cleanup**: remove AI-like prose, translationese, vague contribution language, weak verbs, or template signposting.
@@ -326,6 +327,7 @@ If a request spans more than one category, handle them in this order:
 
 ## Routing
 
+- For paper or monograph prose, follow the [corresponding writing and review route](#deliverable-type).
 - For discussion/argument outlines, book or proposal outlines, writing-task outlines, or research-team staffing briefs, apply Audience And Intended Use and load `references/outlines/01_argument_and_writing_task_outlines.md`; distinguish the deliverable from a research proposal or manuscript before applying the remaining routes.
 - For new claim-bearing prose, substantive rewriting, meaning-sensitive translation, section restructuring, or uncertainty about what the author wants to say or not say, first load `references/author-intent/01_author_intent_contract_and_semantic_fidelity.md`.
 - For a complete paper or proposal, document-level translation or compression, major revision, or exhaustive pre-delivery semantic audit, route to `econ-writing-workflow-multiagent` and load `econ-writing-workflow-multiagent/references/exhaustive_semantic_qa_protocol.md`. Do not use a sequential same-agent simulation as evidence that the independent-review gate passed.
@@ -348,10 +350,10 @@ If a request spans more than one category, handle them in this order:
 
 ## Active Routing During Work
 
-Do not route only once at the beginning of a long task. At the start of each substantive phase, and whenever the work crosses from prose into tables, figures, maps, journal formatting, data facts, or empirical code, reclassify the current subtask and load the relevant specialized skill or reference file.
+Reclassify the subtask at the start of each substantive phase, including switches from prose to tables, figures, maps, journal formatting, data facts or empirical code. Immediately load the relevant skill or reference for the current task.
 
-Route immediately when these boundaries appear:
-
+- when a paper task moves from extracting sentences or local edits to drafting or reviewing the argument, recheck the [paper prose route](#deliverable-type).
+- moving from a book outline, chapter description or assignment to drafting, integrating, reviewing or extracting from the manuscript: apply the [monograph prose route](#deliverable-type) before working on the text, even mid-task.
 - new claim-bearing prose, substantive rewriting, meaning-sensitive translation, section restructuring, or possible drift in claim meaning, strength, qualifiers, implications, or emphasis: load `references/author-intent/01_author_intent_contract_and_semantic_fidelity.md` before the language-specific writing skill;
 - complete-paper or complete-proposal drafting, document-level translation or compression, major revision, or final semantic acceptance: route to `econ-writing-workflow-multiagent` for deterministic manifest coverage plus independent semantic review; bounded local polish remains local unless it changes a substantive dependency;
 - tables, figures, maps, image edits, titles, row or column names, captions, notes, legends, colorbars, fonts, export quality, or main-text versus appendix placement: use `econ-table-figure-design` and its mandatory reader-facing-label reference; code-generated paper-facing artifacts and delivery candidates require its deterministic label audit as well as semantic and rendered-artifact review;
@@ -390,6 +392,16 @@ After a specialized skill settles its part, return to this workflow to integrate
 - For full draft requests, never invent citations, data, variable definitions, identification claims, coefficient values, mechanisms, robustness results, or policy implications. Record only non-semantic missing facts as author-facing `TODO` items; mark a missing item `BLOCKED` and withhold the affected prose when it changes meaning or evidentiary support.
 - Do not provide full manuscript drafting for paid paper-writing services, undisclosed ghostwriting, fabricated research, or academic misconduct. Offer an ethical outline, checklist, or teaching-oriented alternative instead.
 
+## Research Aesthetics In Argument Organization
+
+When drafting or substantively revising research questions, theoretical mechanisms, contributions, or policy tradeoffs, automatically read the complete v0.8 [research-aesthetics module](references/research-aesthetics.md) before organizing the argument. This includes arranging these elements in paper or monograph outlines, and applies equally to Chinese and English. An explicit author request also triggers the module; the author need not name it for the automatic cases.
+
+First establish the author's confirmed meaning from the supplied instructions and materials. Use the module to organize the importance of the question, main versus subsidiary points, comparison objects, economic tradeoffs, and reasoning order within the authorized writing task. Its idea-generation and theory-deepening sections supply reasoning criteria here, not permission to generate new topics or redesign the research. If a proposed improvement changes the question, mechanism, comparison, or substantive judgment, present it separately and obtain author approval before applying it. Ask about unresolved meaning that affects the task; do not re-ask already confirmed matters. Author approval does not supply missing evidence.
+
+After argument organization, continue with the applicable Chinese or English expression checks and content/semantic verification. The module does not replace existing argument-logic, evidence, or author-intent rules. Reuse it once loaded within the same writing phase; do not reload it for every paragraph or again merely because a language entry is called.
+
+Pure spelling, local word substitutions, language-only polishing, and formatting do not automatically trigger this module. Writing use does not automatically start topic-selection training, blind evaluation, or multi-agent review.
+
 ## Argument-Logic References
 
 Load only the relevant files:
@@ -399,7 +411,7 @@ Load only the relevant files:
 - `references/argument-logic/03_emphasis_and_ordering.md`: what to foreground, delay, or de-emphasize.
 - `references/argument-logic/04_table_figure_logic.md`: whether tables and figures serve the main line.
 - `references/argument-logic/05_revision_workflow.md`: full-paper logic revision workflow.
-- `references/argument-logic/06_draft_time_argument_clarity.md`: draft-time concept grounding, comparison clarity, design/results separation, mechanism-versus-heterogeneity, literature-margin positioning, and terminology stability.
+- `references/argument-logic/06_draft_time_argument_clarity.md`: paragraph openings, endings and progression, draft-time concept grounding, comparison clarity, design/results separation, mechanism-versus-heterogeneity, literature-margin positioning, and terminology stability.
 
 ## Research-Convergence References
 
@@ -465,6 +477,7 @@ Before finalizing a response, confirm that:
 - the routed skill still matches the current subtask, not just the original request;
 - for an outline, proposal or staffing brief, the audience and intended use are established; every delivered paragraph has been read for its value to that recipient, internal deliberation is excluded from circulated documents, and necessary research content and confirmed task instructions remain intact;
 - a staffing brief distinguishes confirmed assignments for execution from explicitly requested proposals for discussion; proposed owners and responsibilities are marked pending confirmation, not treated as formal assignments or execution authorization; output and handoff instructions remain within the requested scope, and agent-generated coordination ideas have not silently become extra assignments;
+- for paper and monograph prose in scope, openings and closings fit their units, examples have the appropriate scope and any required independent reading covers the current text with gaps reported. Check [paragraph progression](references/argument-logic/06_draft_time_argument_clarity.md#paragraph-openings-and-endings) for papers and the approved hierarchy for books.
 - a writing-task outline makes the required reading, argument steps and outputs recoverable at each relevant unit, distinguishes production from prose instructions, and has been actually read within the claimed audit scope;
 - any claim-bearing draft is covered by a frozen-current author-intent contract for the requested scope, or qualifies for the explicit meaning-preserving mechanical exception;
 - the semantic-fidelity audit maps every required intent to the draft and finds no unapproved addition, claim-strength escalation, lost qualifier, forbidden implication, or evidence conflict;

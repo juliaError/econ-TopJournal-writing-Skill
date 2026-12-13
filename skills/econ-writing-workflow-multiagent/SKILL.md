@@ -1,6 +1,6 @@
 ---
 name: econ-writing-workflow-multiagent
-description: Experimental beta entry point for large economics writing projects that need native multi-agent or staged-agent coordination, including full papers and proposals, document-level translation or compression, major revisions, mature-manuscript restructuring, exhaustive semantic QA, long context management, shared paper_state and artifact-conservation protocols, role handoffs, conflict resolution, and integration across econ-write, cn-top-econ-writing, econ-table-figure-design, and empirical-econ-workflow. Use for complex projects, not short one-off polishing.
+description: Experimental beta entry point for large economics writing projects that need native multi-agent or staged-agent coordination, including independent reading of Chinese and English paper arguments (论文首句连读与论证审读), independent review of economics monograph prose (专著正文独立审读), full papers and proposals, document-level translation or compression, major revisions, mature-manuscript restructuring, exhaustive semantic QA, long context management, shared paper_state and artifact-conservation protocols, role handoffs, conflict resolution, and integration across econ-write, cn-top-econ-writing, econ-table-figure-design, and empirical-econ-workflow. Use for complex projects, not short one-off polishing.
 ---
 
 # Economics Writing Workflow Multiagent
@@ -41,7 +41,45 @@ Do not use it for:
 - a short, unambiguously meaning-preserving translation;
 - pure data cleaning, regressions, estimation, or code execution without a writing integration task.
 
-For small tasks, use the stable `econ-writing-workflow` or the relevant child skill directly.
+For small tasks outside the applicable review routes below, use the stable `econ-writing-workflow` or the relevant child skill directly.
+
+## Independent Paper Review
+
+For Chinese and English research papers, require the [independent reader](references/agent_roles.md#independent-reader-role) alongside the existing [argument logic role](references/agent_roles.md#argument-logic-role) for full drafting, major revision (including major restructuring), or a systematic review of the argument. Systematic review includes tracing a claim across sections or through a sequence of paragraphs in a single section. Routine local edits, grammar fixes, isolated wording checks and verbatim extraction alone do not trigger it.
+
+Use the [controller checklist](references/controller_startup_checklist.md) and its [native dispatch procedure](references/controller_startup_checklist.md#native-dispatch). For a **read-only paper review**, use the functional argument logic path in step 8. Apply the checklist's [read-only provisions](references/controller_startup_checklist.md#monograph-review-scope) to this task as well. Record the version, scope, author decisions, permissions, assignments and coverage without manufacturing changed units, drafting authorization, a QA mode or a manifest. Report only what the supplied material supports.
+
+For **writing**, plan the review at startup and run it on the integrated manuscript before formal acceptance. At delivery, including a final audit of a full draft or major revision, verify that required readings cover the current version. Obtain missing or stale readings for the affected scope. Retain all author-intent, drafting and formal acceptance requirements.
+
+Reuse valid assignments for the same scope and version without duplicating dispatch. Follow the native recovery procedure if required coverage is missing. For books, follow the monograph route below. This review never substitutes for formal semantic, literature, conservation or user-triggered aesthetics review and does not change their triggers or registries.
+
+## Independent Monograph Review
+
+For monograph body prose, dispatch independent native reviewers for substantive
+writing or revision of a full section or more, structural changes, systematic
+cross-unit review, or an explicit request for multi-agent prose review. Apply
+this scoped exception to the small-task defaults above and in the context
+budget rules. Classify by the units compared, even when only a short lead is
+in question. Without an explicit review request, keep ordinary line edits, simple
+extraction and outline-only introductions on their usual routes.
+
+Start with the [controller checklist](references/controller_startup_checklist.md)
+and [monograph review](references/monograph_review.md). Its A and B use the
+[shared independent reader](references/agent_roles.md#independent-reader-role)
+and argument logic roles once, with the book-specific materials and hierarchy.
+Add economics/evidence and Chinese diction
+reviewers when applicable. For reading notes alone use the functional review
+path in the checklist. For drafting or revision, retain the applicable workflow
+below. These functional checks leave the formal role registry, heavy-QA
+triggers, user-triggered research aesthetics role and write authority intact.
+
+## User-Triggered Research Aesthetics Review
+
+Dispatch a separate Research Aesthetics Review Role only when the user says the argument is problematic or explicitly requests an aesthetics review. Keep it within the concern or scope the user identifies. Task length, complexity, the model's own doubts, or ordinary automatic loading of the shared v0.8 module are not triggers for this additional agent.
+
+When triggered, load the role in [references/agent_roles.md](references/agent_roles.md#research-aesthetics-review-role). This is a narrow exception to the small-task exclusions above: the review may cover a paragraph, an outline, a chapter, or a whole draft. Use a bounded, controller-mediated review; do not start full-paper drafting or final acceptance merely because this role is requested. If the concern or affected scope remains unclear after reading the available context, ask the user before reviewing that part.
+
+Routine writing continues to use the shared aesthetics module under the existing writing-entry rules. Existing argument-logic, language, evidence, and mandatory acceptance roles keep their duties; this optional review neither replaces them nor changes their triggers.
 
 ## Core Rule
 
@@ -144,6 +182,7 @@ For complex paper tasks, proceed in this order:
    modes, and artifact budgets when section-level work is needed.
 7. Assign narrow drafting or functional roles using the handoff template, then
    integrate outputs against the frozen state and ledgers rather than memory.
+   Apply the [paper review rule](#independent-paper-review) to the resulting paper when in scope.
 8. For every complete paper/proposal, document-level translation/compression,
    or major revision, generate the deterministic QA manifest and run the four
    isolated semantic-review roles from the exhaustive-QA protocol.
@@ -167,8 +206,10 @@ For complex paper tasks, proceed in this order:
 
 ## Output Check
 
-Before finalizing, confirm:
+Before finalizing, confirm the applicable items for this task:
 
+- for a required [paper review](#independent-paper-review), verify the actual independent returns and the interpretation of the current text, including rechecks of affected passages. Identify uncovered material.
+- when the monograph route applies, the controller compared the independently inferred reading with the body and the author's instructions, checked role coverage against the live version, and identified any gaps without claiming formal acceptance for reading notes alone.
 - the stable workflow's author-intent authority was reused rather than copied
   into a competing multiagent contract;
 - claim-bearing drafting began only after the exact requested scope was

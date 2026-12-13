@@ -4,10 +4,66 @@
 
 Run this checklist before any multi-agent or staged-agent economics writing task. It prevents the controller from jumping directly into drafting before author intent, shared state, section boundaries, and cross-agent rules are active.
 
+## Monograph review scope
+
+For an economics monograph, first distinguish the requested deliverable.
+Use [monograph review](monograph_review.md) for the triggers in the multiagent
+entry point, including a systematic comparison across several units even if
+the eventual edit is short. For reading notes use the functional-only path of step 8.
+Simple extraction, outline-only work and routine local polishing retain their
+usual routes.
+
+For a **read-only functional review**, identify the controller, current text,
+scope, author decisions, inputs, dependencies and allowed actions. Use the
+minimal shared state and role-specific slices described in that reference.
+Record actual assignments and uncovered material. No changed units, drafting
+approval, formal QA manifest or new `task_stage` / `qa_mode` is needed merely
+to give reading notes. Apply the relevant controller, authority, handoff and
+stop rules below. Do not invent changes or fill unrelated drafting and
+formal-acceptance fields.
+
+For **writing, substantive changes and formal acceptance**, run the applicable
+startup steps and gates as usual. Include the functional review where
+triggered. It grants no permission to edit. A major restructure, change to
+claim strength or other escalation under the formal protocol still requires
+the corresponding full checks.
+
+## Native dispatch
+
+- Inspect the current runtime's tools, isolation options, available slots and
+  instructions before dispatch. Use its actual interface. For Codex runtimes
+  exposing `collaboration.spawn_agent`, call it directly with a unique
+  `task_name`, a scoped `message` and `fork_turns: "none"` for independent
+  first reads. Omit model overrides unless explicitly authorized and supported.
+  Never rely on default history inheritance for blind review. Give the reader
+  only the permitted material. If isolation cannot be obtained, flag that gap.
+- Capture the actual agent identity or returned canonical task path and the
+  task reference. Distinguish runtime identities from controller packet labels.
+  Never invent runtime IDs. When the formal protocol requires registration
+  before review, first provision independent agents with a readiness-only
+  message. Complete and hash the required registry before releasing packets.
+  Missing required runtime identities block formal acceptance. If slots are
+  limited and the runtime retains completed agents, let each readiness turn
+  finish and register the next distinct agent. Once all required identities
+  are registered, reactivate those same agents in batches. Recheck identity
+  on return. Never merge independent roles to fit the slot count.
+- Where available, use `collaboration.list_agents` for status,
+  `collaboration.send_message` for an active agent and
+  `collaboration.followup_task` to start a turn on an idle one. Collect final
+  returns through the runtime mailbox or `collaboration.wait_agent`.
+  Readiness, a task handle, or a timeout is not a review.
+- Match each return to its assigned role, task, input version and location
+  coverage before integrating. Check sources yourself when the packet was
+  supplied inline. On a stale, failed, partial or contaminated return, correct
+  the input or dispatch and obtain a fresh independent review of the affected
+  scope. If required coverage is still missing, report `audit_incomplete` and
+  the exact gap. Continue separable checks. A controller reread is useful but
+  cannot be counted as an independent review.
+
 ## Startup Steps
 
 1. Confirm this task is large enough for `econ-writing-workflow-multiagent`.
-   - If it is a short polish, one abstract, one table note, or one caption, route to the stable workflow or a child skill instead.
+   - Apply the monograph review scope above and the existing user-triggered research aesthetics exception first. Otherwise route a short polish, one abstract, one table note or one caption to the stable workflow or a child skill.
 
 2. Activate the controller role.
    - The controller owns `paper_state`, section cards, cross-agent requests, integration, conflict resolution, and final user-facing output.
@@ -81,7 +137,7 @@ Run this checklist before any multi-agent or staged-agent economics writing task
    - Do not invent data, citations, results, mechanisms, or sample details.
 
 8. Decide which coordination mode is needed.
-   - Functional-only: table/figure, literature, argument logic, diction, empirical review.
+   - Functional-only: monograph review, table/figure, literature, argument logic, diction, empirical review.
    - Section-agent mode: abstract, introduction, literature, theory/mechanism, empirical design, main results, mechanism, heterogeneity, robustness, conclusion.
    - Full workflow: result package to paper draft or major revision.
 
@@ -99,7 +155,7 @@ Run this checklist before any multi-agent or staged-agent economics writing task
      when a candidate exists, pre-register it in a separate
      `literature-audit-assignment/1.0` record.
 
-11. Before semantic dispatch, complete the native assignment registry.
+11. Before formal semantic dispatch, complete the native assignment registry.
    - Fill every semantic packet and the one fifth-role assignment with unique
      assignment/task IDs, native-agent identities, and timezone-aware times;
      include the fifth assignment only for `exhaustive` QA.
@@ -109,7 +165,7 @@ Run this checklist before any multi-agent or staged-agent economics writing task
 
 ## Startup Output
 
-Before delegating, produce or internally maintain:
+Before delegating, produce or internally maintain the applicable fields below. For read-only monograph review alone use the scoped record above.
 
 ```text
 coordination_mode:
