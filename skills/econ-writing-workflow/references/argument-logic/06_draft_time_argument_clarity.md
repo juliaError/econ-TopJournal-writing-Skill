@@ -1,6 +1,6 @@
 # Draft-Time Argument Clarity
 
-Use this file before drafting or revising economics prose in English or Chinese when the task involves an abstract, introduction, literature positioning, research design, results, mechanism, heterogeneity, contribution, or conclusion.
+Use this file before drafting or revising economics prose in English or Chinese, including theory, data and empirical sections. Apply the paragraph checks to the prose in scope. For a read-only review, identify gaps without revising the text or inferring author approval.
 
 The rule is prospective: apply it before writing each paper-facing paragraph. A final audit is useful, but it is only a backstop.
 
@@ -88,13 +88,25 @@ Use one name for the same theoretical object, empirical object, variable, treatm
 - If a variable has an English code name in equations, give the reader-facing term once and then use it consistently.
 - If two terms are intentionally different, state the distinction before using both.
 
+## Paragraph Openings and Endings
+
+Plan each opening and close around the paragraph's function. Check only the requested passages and their relevant links. Single-sentence paragraphs and short transitions need no extra summary.
+
+1. **Opening (首句).** Give the reader the specific question, object, comparison or claim that distinguishes this paragraph from its neighbors. If two openings are interchangeable, look for the distinction buried in the body. Check whether a striking example has displaced a broader claim. Keep a special case prominent when it is the actual subject.
+2. **Close (尾句).** State what the reasoning or evidence establishes, with necessary conditions, or leave the reader with the premise needed next. Avoid repeating its opening, adding an unsupported inference or forcing a transition.
+3. **Read openings in sequence (首句连读).** Within each group under review, read the first sentence of each paragraph verbatim in order, with headings hidden. Reconstruct the main line. Check for omissions, repetition, unexplained references and misplaced emphasis against the full paragraphs. Leave supporting detail in the body.
+4. **Read across paragraphs (相邻首尾句).** Pair each close with the next opening, including across relevant section breaks. Identify what the next paragraph adds, qualifies or takes as given. Flag a missing premise, a repeated conclusion or a false causal link between parallel points. After changes, recheck affected pairs and summaries, even when their wording stayed the same.
+5. **Reader interpretation (独立读者).** Compare what the openings lead a reader to expect, what the body actually supports and what the author intended. Pinpoint the text behind any discrepancy. Test an unexpected reading against the full passage before proposing changes. For papers, follow the [independent review rule](../../../econ-writing-workflow-multiagent/SKILL.md#independent-paper-review). A local self-check cannot count as independent review.
+
 ## Section Use
 
 - Abstract: each sentence must carry an object, design, result, magnitude, mechanism, or contribution function.
 - Introduction: introduce the observed object and comparison before asking the reader to accept a broad concept.
 - Literature review: use "nearby but different" positioning instead of annotated bibliography.
-- Research design: describe the test without smuggling in the finding.
-- Results: report direction and economic magnitude, then explain the comparison and meaning.
+- Theory or proof: identify the choice, condition or step at issue. Close with the implication justified by the assumptions in force.
+- Data or descriptive facts: identify the object, coverage or comparison. Keep the inference descriptive.
+- Research design: state the test or identifying comparison and what it can distinguish. Reserve findings for results or an explicit preview.
+- Results: lead with the finding and comparison. A table reference may locate the evidence in that opening. Report direction and economic magnitude where supported, then interpret them within the design.
 - Mechanism: connect subgroup or channel evidence to a mechanism prediction.
 - Conclusion: restate the claim within the paper's evidence boundary.
 

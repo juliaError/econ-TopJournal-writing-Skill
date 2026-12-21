@@ -1771,7 +1771,7 @@ def split_sentences(text: str) -> list[tuple[str, int, int]]:
     if not text.strip():
         return []
     protected = protect_sentence_periods(text)
-    closers = "\u201d\u2019\"')\]}\u3011\u300b"
+    closers = "\u201d\u2019\"')\\]}\u3011\u300b"
     boundaries: list[int] = []
     index = 0
     while index < len(protected):
